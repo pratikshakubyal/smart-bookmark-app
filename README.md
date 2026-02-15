@@ -5,7 +5,7 @@ A real-time bookmark manager built using **Next.js (App Router)**, **Supabase**,
 ---
 
 ## 🚀 Live Demo
-Vercel URL: https://smart-bookmark-app.vercel.app
+https://smart-bookmark-app.vercel.app
 
 ---
 
@@ -50,8 +50,7 @@ Supabase Realtime is used to:
 - Listen for DELETE events
 - Update UI instantly without refresh
 
-If two tabs are open and a bookmark is added in one tab,
-it appears immediately in the second tab.
+If two tabs are open and a bookmark is added in one tab, it appears immediately in the second tab.
 
 ---
 
@@ -71,35 +70,25 @@ Columns:
 ## 🧠 Problems Faced & Solutions
 
 ### 1️⃣ Realtime not syncing between tabs
-Problem:
-Bookmarks were not updating automatically.
-
-Solution:
-- Enabled Realtime in Supabase table settings
-- Used supabase.channel() subscription
-- Refetched data after event trigger
-
----
+**Problem:** Bookmarks were not updating automatically.  
+**Solution:**  
+- Enabled Realtime in Supabase table settings  
+- Used supabase.channel() subscription  
+- Refetched data after event trigger  
 
 ### 2️⃣ Google OAuth redirect issue after deployment
-Problem:
-Login was failing on Vercel.
-
-Solution:
-- Added Vercel URL to Supabase Redirect URLs
-- Added environment variables in Vercel dashboard
-
----
+**Problem:** Login was failing on Vercel.  
+**Solution:**  
+- Added Vercel URL to Supabase Redirect URLs  
+- Added environment variables in Vercel dashboard  
 
 ### 3️⃣ RLS blocking data access
-Problem:
-Insert and select operations were failing.
-
-Solution:
+**Problem:** Insert and select operations were failing.  
+**Solution:**  
 Created proper RLS policies:
-- SELECT policy for authenticated users
-- INSERT policy with user_id = auth.uid()
-- DELETE policy for own records only
+- SELECT policy for authenticated users  
+- INSERT policy with user_id = auth.uid()  
+- DELETE policy for own records only  
 
 ---
 
@@ -112,7 +101,12 @@ npm install
 npm run dev
 ```
 
-Open: http://localhost:3000
+After running the development server, open in your browser:
+
+http://localhost:3000
+
+⚠️ Note: `localhost:3000` works only on your local machine when the server is running.  
+It will not work if clicked directly from GitHub.
 
 ---
 
