@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Bookmark App
 
-## Getting Started
+A real-time bookmark manager built using **Next.js (App Router)**, **Supabase**, and **Tailwind CSS**.
 
-First, run the development server:
+---
+
+## 🚀 Live Demo
+Vercel URL: https://smart-bookmark-app.vercel.app
+
+---
+
+## 📌 Features
+
+- Google OAuth Authentication (No email/password)
+- Add bookmarks (URL + Title)
+- Private bookmarks per user
+- Real-time sync across multiple tabs
+- Delete bookmarks
+- Secure database with Row Level Security (RLS)
+- Deployed on Vercel
+
+---
+
+## 🛠 Tech Stack
+
+- Next.js (App Router)
+- Supabase (Auth, Database, Realtime)
+- Tailwind CSS
+- Vercel
+
+---
+
+## 🔐 Authentication
+
+Google login is handled using Supabase Auth.
+
+Each user:
+- Can only see their own bookmarks
+- Cannot access other users' data
+
+Row Level Security (RLS) is enabled to protect user data.
+
+---
+
+## ⚡ Real-Time Functionality
+
+Supabase Realtime is used to:
+
+- Listen for INSERT events
+- Listen for DELETE events
+- Update UI instantly without refresh
+
+If two tabs are open and a bookmark is added in one tab,
+it appears immediately in the second tab.
+
+---
+
+## 🗄 Database Structure
+
+Table: bookmarks
+
+Columns:
+- id (uuid, primary key)
+- user_id (uuid, references auth.users)
+- title (text)
+- url (text)
+- created_at (timestamp)
+
+---
+
+## 🧠 Problems Faced & Solutions
+
+### 1️⃣ Realtime not syncing between tabs
+Problem:
+Bookmarks were not updating automatically.
+
+Solution:
+- Enabled Realtime in Supabase table settings
+- Used supabase.channel() subscription
+- Refetched data after event trigger
+
+---
+
+### 2️⃣ Google OAuth redirect issue after deployment
+Problem:
+Login was failing on Vercel.
+
+Solution:
+- Added Vercel URL to Supabase Redirect URLs
+- Added environment variables in Vercel dashboard
+
+---
+
+### 3️⃣ RLS blocking data access
+Problem:
+Insert and select operations were failing.
+
+Solution:
+Created proper RLS policies:
+- SELECT policy for authenticated users
+- INSERT policy with user_id = auth.uid()
+- DELETE policy for own records only
+
+---
+
+## 🧪 Run Locally
 
 ```bash
+git clone https://github.com/pratikshakubyal/smart-bookmark-app.git
+cd smart-bookmark-app
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open: http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 👩‍💻 Author
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pratiksha Kubyal  
+GitHub: https://github.com/pratikshakubyal
